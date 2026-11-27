@@ -2,9 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="560"
         x:Class="Hangman_Ilhan.MainWindow"
-        Width="800" Height="520"
+        Width="820" Height="560"
         KeyDown="Window_KeyDown"
         Title="Hangman_Ilhan">
     
@@ -17,6 +17,17 @@
             <Setter Property="StrokeThickness" Value="5"/>
             <Setter Property="StrokeLineCap" Value="Round"/>
         </Style>
+
+        <!-- Chronomètre -->
+        <Style Selector="TextBlock.timer">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style Selector="TextBlock.timer.low">
+            <Setter Property="Foreground" Value="#D32F2F"/>
+        </Style>
     </Window.Styles>
 
     <Grid Margin="15">
@@ -27,56 +38,80 @@
 
         <!-- ===== Dessin du pendu ===== -->
         <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Background="White">
-            <Canvas Width="280" Height="400">
+            <Grid>
+                <!-- Dessin vectoriel (utilisé si aucune image n'est fournie) -->
+                <Canvas x:Name="HangmanCanvas" Width="280" Height="400">
 
-                <!-- Potence (toujours visible) -->
-                <Line StartPoint="30,380"  EndPoint="200,380"/>
-                <Line StartPoint="70,380"  EndPoint="70,40"/>
-                <Line StartPoint="70,40"   EndPoint="190,40"/>
-                <Line StartPoint="70,85"   EndPoint="115,40"/>
-                <Line StartPoint="190,40"  EndPoint="190,90"/>
+                    <!-- Potence (toujours visible) -->
+                    <Line StartPoint="30,380"  EndPoint="200,380"/>
+                    <Line StartPoint="70,380"  EndPoint="70,40"/>
+                    <Line StartPoint="70,40"   EndPoint="190,40"/>
+                    <Line StartPoint="70,85"   EndPoint="115,40"/>
+                    <Line StartPoint="190,40"  EndPoint="190,90"/>
 
-                <!-- Parties du corps (affichées une par erreur) -->
-                <Ellipse x:Name="Head" Canvas.Left="165" Canvas.Top="90"
-                         Width="50" Height="50"
-                         Stroke="Black" StrokeThickness="5" IsVisible="False"/>
-                <Line x:Name="Body"     StartPoint="190,140" EndPoint="190,250" IsVisible="False"/>
-                <Line x:Name="LeftArm"  StartPoint="190,165" EndPoint="150,215" IsVisible="False"/>
-                <Line x:Name="RightArm" StartPoint="190,165" EndPoint="230,215" IsVisible="False"/>
-                <Line x:Name="LeftLeg"  StartPoint="190,250" EndPoint="155,325" IsVisible="False"/>
-                <Line x:Name="RightLeg" StartPoint="190,250" EndPoint="225,325" IsVisible="False"/>
-            </Canvas>
+                    <!-- Parties du corps (affichées une par erreur) -->
+                    <Ellipse x:Name="Head" Canvas.Left="165" Canvas.Top="90"
+                             Width="50" Height="50"
+                             Stroke="Black" StrokeThickness="5" IsVisible="False"/>
+                    <Line x:Name="Body"     StartPoint="190,140" EndPoint="190,250" IsVisible="False"/>
+                    <Line x:Name="LeftArm"  StartPoint="190,165" EndPoint="150,215" IsVisible="False"/>
+                    <Line x:Name="RightArm" StartPoint="190,165" EndPoint="230,215" IsVisible="False"/>
+                    <Line x:Name="LeftLeg"  StartPoint="190,250" EndPoint="155,325" IsVisible="False"/>
+                    <Line x:Name="RightLeg" StartPoint="190,250" EndPoint="225,325" IsVisible="False"/>
+                </Canvas>
+
+                <!-- Images du pendu (visibles seulement si le dossier images/ existe) -->
+                <Image x:Name="HangmanImage" Stretch="Uniform" Margin="8"
+                       IsVisible="False"/>
+            </Grid>
         </Border>
 
-        <!-- ===== Partie droite : bouton, mot, clavier ===== -->
+        <!-- ===== Partie droite : bouton, difficulté, mot, clavier ===== -->
         <Grid Grid.Column="1" Margin="25,0,0,0">
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
+            <!-- Nouvelle partie + difficulté + son -->
             <DockPanel Grid.Row="0">
                 <Button x:Name="NewWordButton" DockPanel.Dock="Left"
                         Content="New Word" Width="130" Height="36"
                         FontSize="16" Focusable="False"
                         Click="NewWord_Click"/>
-                <TextBlock x:Name="TriesText" FontSize="18"
-                           VerticalAlignment="Center" TextAlignment="Right"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" Spacing="12">
+                    <ComboBox x:Name="DifficultyBox" Width="165" Height="32"
+                              Focusable="False"
+                              SelectionChanged="Difficulty_SelectionChanged"/>
+                    <CheckBox x:Name="SoundToggle" Content="Sound"
+                              IsChecked="True" VerticalAlignment="Center"
+                              Click="SoundToggle_Click"/>
+                </StackPanel>
             </DockPanel>
 
-            <TextBlock x:Name="WordText" Grid.Row="1"
+            <!-- Essais restants + chronomètre -->
+            <Grid Grid.Row="1" Margin="0,10,0,0">
+                <TextBlock x:Name="TriesText" FontSize="18"
+                           HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TimerText" Classes="timer" Text="Time: 1:00"/>
+            </Grid>
+
+            <TextBlock x:Name="WordText" Grid.Row="2"
                        FontFamily="Consolas,monospace" FontSize="42" FontWeight="Bold"
                        HorizontalAlignment="Center" TextWrapping="Wrap"
-                       Margin="0,35,0,10"/>
+                       Margin="0,25,0,10"/>
 
-            <TextBlock x:Name="StatusText" Grid.Row="2"
+            <TextBlock x:Name="StatusText" Grid.Row="3"
                        FontSize="22" FontWeight="Bold"
                        HorizontalAlignment="Center" MinHeight="35"/>
 
             <!-- Les 26 boutons sont créés dans le code (BuildKeyboard) -->
-            <UniformGrid x:Name="KeyboardPanel" Grid.Row="3" Columns="7"
+            <UniformGrid x:Name="KeyboardPanel" Grid.Row="4" Columns="7"
                          VerticalAlignment="Top" Margin="0,20,0,0"/>
         </Grid>
     </Grid>
