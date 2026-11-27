@@ -1,0 +1,23 @@
+IMAGES DU PENDU
+===============
+
+Dépose ici tes images, puis relance le jeu (ou rebuild).
+Si ce dossier contient au moins une image, le dessin vectoriel est remplacé
+par les images.
+
+Une image par nombre d'erreurs :
+
+    pendu0.png   -> 0 erreur  (potence vide / début de partie)
+    pendu1.png   -> 1 erreur  (tête)
+    pendu2.png   -> 2 erreurs (corps)
+    pendu3.png   -> 3 erreurs (bras gauche)
+    pendu4.png   -> 4 erreurs (bras droit)
+    pendu5.png   -> 5 erreurs (jambe gauche)
+    pendu6.png   -> 6 erreurs (pendu complet / défaite)
+
+Formats acceptés : .png, .jpg, .jpeg, .webp, .bmp, .gif
+Noms acceptés   : pendu0, pendu-0, pendu_0, hangman0, 0, etc.
+Si une étape manque, l'image de l'étape précédente est réutilisée.
+
+Conseil : garde la même taille pour toutes les images (ex. 280 x 400)
+pour éviter que le pendu "saute" d'une étape à l'autre.
