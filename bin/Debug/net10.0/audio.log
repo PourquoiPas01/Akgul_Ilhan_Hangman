@@ -1,0 +1,72 @@
+[2026-11-29 16:22:13] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 16:22:13] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 16:22:13] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 16:44:07] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 16:44:07] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 16:44:07] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 17:01:12] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 17:01:12] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 17:01:12] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 17:01:34] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 17:01:34] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
+[2026-11-29 17:01:34] Audio unavailable: System.InvalidOperationException: Unable to init device Default ALSA Output (currently PulseAudio Sound Server). Result: ConnectionRefused
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 63
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 270
