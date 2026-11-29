@@ -8,8 +8,6 @@
         KeyDown="Window_KeyDown"
         Title="Hangman_Ilhan">
     
-    
-    
     <Window.Styles>
         <!-- Style commun à tous les traits du dessin -->
         <Style Selector="Line">
@@ -37,7 +35,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- ===== Dessin du pendu ===== -->
-        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Background="White">
+        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Background="#CCFFFFFF">
             <Grid>
                 <!-- Dessin vectoriel (utilisé si aucune image n'est fournie) -->
                 <Canvas x:Name="HangmanCanvas" Width="280" Height="400">
@@ -103,6 +101,7 @@
 
             <TextBlock x:Name="WordText" Grid.Row="2"
                        FontFamily="Consolas,monospace" FontSize="42" FontWeight="Bold"
+                       Foreground="#111111"
                        HorizontalAlignment="Center" TextWrapping="Wrap"
                        Margin="0,25,0,10"/>
 
@@ -110,9 +109,11 @@
                        FontSize="22" FontWeight="Bold"
                        HorizontalAlignment="Center" MinHeight="35"/>
 
-            <!-- Les 26 boutons sont créés dans le code (BuildKeyboard) -->
-            <UniformGrid x:Name="KeyboardPanel" Grid.Row="4" Columns="7"
-                         VerticalAlignment="Top" Margin="0,20,0,0"/>
+            <!-- Les 26 boutons sont créés dans le code (BuildKeyboard), en AZERTY -->
+            <Grid x:Name="KeyboardPanel" Grid.Row="4"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="*,*,*,*,*,*,*,*,*,*"
+                  VerticalAlignment="Top" Margin="0,20,0,0"/>
         </Grid>
     </Grid>
 </Window>

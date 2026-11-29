@@ -21,3 +21,8 @@ Si une étape manque, l'image de l'étape précédente est réutilisée.
 
 Conseil : garde la même taille pour toutes les images (ex. 280 x 400)
 pour éviter que le pendu "saute" d'une étape à l'autre.
+
+FOND DE LA FENETRE
+==================
+Place dans ce dossier une image nommée Background.jpg (ou Background.png)
+pour l'utiliser comme fond du jeu. Le nom n'est pas sensible à la casse.

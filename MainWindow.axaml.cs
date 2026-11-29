@@ -22,6 +22,16 @@ namespace Hangman_Ilhan
         /// <summary>Durées (en secondes) associées aux entrées du ComboBox.</summary>
         private static readonly int[] DifficultySeconds = { 60, 30, 15 };
 
+        private const int KeyboardColumns = 10;
+
+        /// <summary>Disposition AZERTY (sans les touches accentuées ni la ponctuation).</summary>
+        private static readonly string[] AzertyRows =
+        {
+            "AZERTYUIOP",
+            "QSDFGHJKLM",
+            "WXCVBN"
+        };
+
         private readonly Random _random = new Random();
         private readonly List<Button> _letterButtons = new List<Button>();
         private readonly List<Control> _bodyParts;
@@ -30,6 +40,7 @@ namespace Hangman_Ilhan
         // Une image par état du pendu : 0 erreur, puis 1 à 6 erreurs.
         private readonly Bitmap?[] _hangmanImages = new Bitmap?[MaxErrors + 1];
 
+        private Bitmap? _backgroundImage;
         private AudioService? _audio;
         private List<string> _words = new List<string>();
         private string _secretWord = "";
@@ -57,6 +68,7 @@ namespace Hangman_Ilhan
 
             BuildKeyboard();
             LoadWords();
+            LoadBackground();
             LoadHangmanImages();
             InitializeAudio();
             InitializeDifficulty();
@@ -66,32 +78,44 @@ namespace Hangman_Ilhan
 
         // ---------- Initialisation ----------
 
-        /// <summary>Crée les boutons A à Z.</summary>
+        /// <summary>Crée les boutons A à Z en disposition AZERTY.</summary>
         private void BuildKeyboard()
         {
-            for (char c = 'A'; c <= 'Z'; c++)
+            for (int row = 0; row < AzertyRows.Length; row++)
             {
-                var button = new Button
+                string letters = AzertyRows[row];
+                int offset = (KeyboardColumns - letters.Length) / 2;
+
+                for (int i = 0; i < letters.Length; i++)
                 {
-                    Content = c.ToString(),
-                    FontSize = 18,
-                    FontWeight = FontWeight.SemiBold,
-                    Height = 45,
-                    Margin = new Thickness(3),
-                    HorizontalAlignment = HorizontalAlignment.Stretch,
-                    HorizontalContentAlignment = HorizontalAlignment.Center,
-                    Focusable = false
-                };
-                button.Click += Letter_Click;
-                _letterButtons.Add(button);
-                KeyboardPanel.Children.Add(button);
+                    char c = letters[i];
+                    var button = new Button
+                    {
+                        Content = c.ToString(),
+                        FontSize = 18,
+                        FontWeight = FontWeight.SemiBold,
+                        Foreground = Brushes.Black,
+                        Height = 45,
+                        Margin = new Thickness(3),
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                        HorizontalContentAlignment = HorizontalAlignment.Center,
+                        Focusable = false
+                    };
+
+                    button.Click += Letter_Click;
+                    Grid.SetRow(button, row);
+                    Grid.SetColumn(button, offset + i);
+
+                    _letterButtons.Add(button);
+                    KeyboardPanel.Children.Add(button);
+                }
             }
         }
 
         /// <summary>Lit words.txt (un mot par ligne) ; liste par défaut si absent.</summary>
         private void LoadWords()
         {
-            string path = Path.Combine(AppContext.BaseDirectory, "mots.txt");
+            string path = Path.Combine(AppContext.BaseDirectory, "mots/mots.txt");
 
             try
             {
@@ -106,12 +130,12 @@ namespace Hangman_Ilhan
             }
             catch (IOException ex)
             {
-                Console.WriteLine("Cannot read words.txt: " + ex.Message);
+                Console.WriteLine("Cannot read mots.txt: " + ex.Message);
             }
 
             if (_words.Count == 0)
             {
-                Console.WriteLine("words.txt not found or empty. Using a default word list.");
+                Console.WriteLine("mots.txt not found or empty. Using a default word list.");
                 _words = new List<string> { "BANANA", "COMPUTER", "KEYBOARD", "WINDOW", "PROGRAM" };
             }
         }
@@ -135,6 +159,42 @@ namespace Hangman_Ilhan
         // ---------- Images du pendu ----------
 
         private static readonly string[] ImageExtensions = { ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif" };
+
+        /// <summary>
+        /// Charge images/Background.jpg (ou .png, etc.) comme fond de la fenêtre.
+        /// Si le fichier est absent, le fond reste celui du thème.
+        /// </summary>
+        private void LoadBackground()
+        {
+            try
+            {
+                string? folder = FindImagesFolder();
+                if (folder == null) return;
+
+                string? file = Directory.EnumerateFiles(folder)
+                    .FirstOrDefault(path =>
+                        Path.GetFileNameWithoutExtension(path)
+                            .Equals("background", StringComparison.OrdinalIgnoreCase) &&
+                        ImageExtensions.Contains(Path.GetExtension(path).ToLowerInvariant()));
+
+                if (file == null) return;
+
+                _backgroundImage = new Bitmap(file);
+
+                Background = new ImageBrush
+                {
+                    Source = _backgroundImage,
+                    Stretch = Stretch.UniformToFill,
+                    Opacity = 0.85
+                };
+
+                Console.WriteLine($"Background loaded from '{file}'.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Cannot load background: " + ex.Message);
+            }
+        }
 
         /// <summary>
         /// Cherche un dossier "images" près de l'exécutable (ou dans le dossier courant)
@@ -364,9 +424,17 @@ namespace Hangman_Ilhan
 
             UpdateDisplay();
 
-            // Si la partie se termine, c'est le son de fin qui est joué
-            if (!CheckEndOfGame())
-                _audio?.Play(isGoodLetter ? GameSound.Correct : GameSound.Wrong);
+            if (isGoodLetter)
+            {
+                if (!CheckEndOfGame())
+                    _audio?.Play(GameSound.Correct);
+            }
+            else
+            {
+                // Oof.mp3 : joué à chaque mauvaise lettre, donc à chaque vie perdue.
+                _audio?.Play(GameSound.Wrong);
+                CheckEndOfGame();
+            }
         }
 
         private bool CheckEndOfGame()
@@ -380,7 +448,8 @@ namespace Hangman_Ilhan
             if (_errors >= MaxErrors)
             {
                 RevealWord();
-                EndGame($"You lose! The word was: {_secretWord}", Brushes.Red, GameSound.Lose);
+                // Oof.mp3 a déjà été joué pour cette dernière vie perdue.
+                EndGame($"You lose! The word was: {_secretWord}", Brushes.Red, null);
                 return true;
             }
 
@@ -394,7 +463,7 @@ namespace Hangman_Ilhan
             UpdateDisplay();
         }
 
-        private void EndGame(string message, IBrush color, GameSound sound)
+        private void EndGame(string message, IBrush color, GameSound? sound)
         {
             _gameOver = true;
             _timerStarted = false;
@@ -405,7 +474,8 @@ namespace Hangman_Ilhan
             foreach (Button b in _letterButtons)
                 b.IsEnabled = false;
 
-            _audio?.Play(sound);
+            if (sound.HasValue)
+                _audio?.Play(sound.Value);
         }
 
         // ---------- Chronomètre ----------
@@ -493,6 +563,10 @@ namespace Hangman_Ilhan
 
             foreach (Bitmap? image in _hangmanImages)
                 image?.Dispose();
+
+            Background = null;
+            _backgroundImage?.Dispose();
+            _backgroundImage = null;
 
             base.OnClosed(e);
         }

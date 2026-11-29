@@ -20,11 +20,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="mots.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <!-- Images du pendu : copiées près de l'exécutable au build -->
     <None Update="images/**/*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="mots\mots.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Sons et musique de fond : copiés près de l'exécutable au build -->
+    <None Update="sons/**/*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
