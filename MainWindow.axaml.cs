@@ -37,6 +37,7 @@ namespace Hangman_Ilhan
         private int _errors;
         private int _secondsLeft;
         private bool _gameOver;
+        private bool _timerStarted;
         private bool _useImages;
         private bool _suppressDifficultyChange;
 
@@ -271,9 +272,10 @@ namespace Hangman_Ilhan
             catch (Exception ex)
             {
                 _audio = null;
-                Console.WriteLine("Audio unavailable: " + ex.Message);
+                AudioService.Log("Audio unavailable: " + ex);
                 SoundToggle.IsChecked = false;
                 SoundToggle.IsEnabled = false;
+                ToolTip.SetTip(SoundToggle, "Audio indisponible — voir audio.log");
             }
         }
 
@@ -315,11 +317,11 @@ namespace Hangman_Ilhan
             UpdateDisplay();
             UpdateHangmanImage();
 
-            // (Re)démarre le chronomètre avec la difficulté choisie
+            // Le chronomètre est préparé mais ne démarre qu'à la première lettre.
             _timer.Stop();
+            _timerStarted = false;
             _secondsLeft = SelectedDifficultySeconds;
             UpdateTimerText();
-            _timer.Start();
         }
 
         private void UpdateDisplay()
@@ -337,6 +339,8 @@ namespace Hangman_Ilhan
         private void PlayLetter(char letter)
         {
             if (_gameOver) return;
+
+            StartTimerIfNeeded();
 
             bool isGoodLetter = _secretWord.IndexOf(letter) >= 0;
 
@@ -375,18 +379,25 @@ namespace Hangman_Ilhan
 
             if (_errors >= MaxErrors)
             {
-                _display = _secretWord.ToCharArray();   // révèle le mot
-                UpdateDisplay();
-                EndGame("You lose!", Brushes.Red, GameSound.Lose);
+                RevealWord();
+                EndGame($"You lose! The word was: {_secretWord}", Brushes.Red, GameSound.Lose);
                 return true;
             }
 
             return false;
         }
 
+        /// <summary>Affiche le mot complet dans la zone du mot.</summary>
+        private void RevealWord()
+        {
+            _display = _secretWord.ToCharArray();
+            UpdateDisplay();
+        }
+
         private void EndGame(string message, IBrush color, GameSound sound)
         {
             _gameOver = true;
+            _timerStarted = false;
             _timer.Stop();
             StatusText.Text = message;
             StatusText.Foreground = color;
@@ -398,6 +409,15 @@ namespace Hangman_Ilhan
         }
 
         // ---------- Chronomètre ----------
+
+        /// <summary>Démarre le chrono au premier coup joué (une seule fois).</summary>
+        private void StartTimerIfNeeded()
+        {
+            if (_timerStarted || _gameOver) return;
+
+            _timerStarted = true;
+            _timer.Start();
+        }
 
         private void Timer_Tick(object? sender, EventArgs e)
         {
@@ -416,9 +436,8 @@ namespace Hangman_Ilhan
 
             if (_secondsLeft <= 0)
             {
-                _display = _secretWord.ToCharArray();   // révèle le mot
-                UpdateDisplay();
-                EndGame("Time's up!", Brushes.Red, GameSound.Lose);
+                RevealWord();
+                EndGame($"Time's up! The word was: {_secretWord}", Brushes.Red, GameSound.Lose);
             }
         }
 
@@ -451,7 +470,7 @@ namespace Hangman_Ilhan
             _audio.IsEnabled = SoundToggle.IsChecked == true;
 
             if (_audio.IsEnabled)
-                _audio.Play(GameSound.Tick);
+                _audio.Play(GameSound.Correct);
         }
 
         /// <summary>Bonus : jouer avec le clavier physique.</summary>

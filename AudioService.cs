@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.IO;
 using SoundFlow.Abstracts;
 using SoundFlow.Abstracts.Devices;
 using SoundFlow.Backends.MiniAudio;
+using SoundFlow.Backends.MiniAudio.Enums;
 using SoundFlow.Components;
 using SoundFlow.Providers;
 using SoundFlow.Structs;
@@ -32,8 +33,8 @@ namespace Hangman_Ilhan
         // Format stéréo 32 bits flottants, le plus simple à générer.
         private static readonly AudioFormat Format = AudioFormat.DvdHq;
 
-        private readonly AudioEngine _engine;
-        private readonly AudioPlaybackDevice _device;
+        private AudioEngine? _engine;
+        private AudioPlaybackDevice? _device;
         private readonly Dictionary<GameSound, SoundPlayer> _players = new();
         private readonly object _sync = new();
 
@@ -47,26 +48,49 @@ namespace Hangman_Ilhan
         /// <exception cref="Exception">Si aucun périphérique audio n'est disponible.</exception>
         public AudioService()
         {
-            _engine = new MiniAudioEngine();
-            _engine.UpdateAudioDevicesInfo();
+            MiniAudioEngine? engine = null;
 
-            // Périphérique par défaut (null = choix automatique par le système).
-            DeviceInfo? device = _engine.PlaybackDevices.FirstOrDefault(d => d.IsDefault);
-
-            _device = _engine.InitializePlaybackDevice(device, Format);
-            _device.Start();
-            IsAvailable = true;
-
-            foreach (GameSound sound in Enum.GetValues<GameSound>())
+            try
             {
-                var player = new SoundPlayer(_engine, Format, new RawDataProvider(BuildSound(sound), SampleRate))
-                {
-                    Volume = 0.6f,
-                    Pan = 0.5f
-                };
+                engine = CreateEngine();
+                engine.UpdateAudioDevicesInfo();
 
-                _device.MasterMixer.AddComponent(player);
-                _players[sound] = player;
+                // Important : DeviceInfo est une struct. On utilise donc une boucle
+                // pour pouvoir passer "null" (= périphérique par défaut du système)
+                // quand aucun périphérique n'est marqué comme défaut.
+                DeviceInfo? device = SelectDefaultDevice(engine);
+
+                AudioPlaybackDevice deviceInstance = engine.InitializePlaybackDevice(device, Format);
+                deviceInstance.Start();
+
+                _engine = engine;
+                _device = deviceInstance;
+
+                foreach (GameSound sound in Enum.GetValues<GameSound>())
+                {
+                    var player = new SoundPlayer(
+                        engine,
+                        Format,
+                        new RawDataProvider(BuildSound(sound), SampleRate))
+                    {
+                        Volume = 0.9f,
+                        Pan = 0.5f
+                    };
+
+                    deviceInstance.MasterMixer.AddComponent(player);
+                    _players[sound] = player;
+                }
+
+                IsAvailable = true;
+
+                Log($"Audio ready. Backend={engine.ActiveBackend}, " +
+                    $"device={(device?.Name ?? "system default")}");
+            }
+            catch
+            {
+                // Ne pas laisser le moteur à moitié initialisé derrière nous.
+                engine?.Dispose();
+                throw;
             }
         }
 
@@ -93,11 +117,94 @@ namespace Hangman_Ilhan
                     player.Dispose();
 
                 _players.Clear();
-                _device.Stop();
-                _device.Dispose();
-                _engine.Dispose();
+                _device?.Stop();
+                _device?.Dispose();
+                _engine?.Dispose();
+
+                _device = null;
+                _engine = null;
                 IsAvailable = false;
             }
+        }
+
+        // ---------- Moteur audio ----------
+
+        /// <summary>
+        /// Crée le moteur avec un ordre de backends adapté à l'OS.
+        /// Sur Linux, PulseAudio/PipeWire est essayé en premier : c'est lui qui
+        /// passe par le mixeur du bureau (et donc par les haut-parleurs).
+        /// </summary>
+        private static MiniAudioEngine CreateEngine()
+        {
+            try
+            {
+                if (OperatingSystem.IsLinux())
+                {
+                    return new MiniAudioEngine(new[]
+                    {
+                        MiniAudioBackend.PulseAudio,
+                        MiniAudioBackend.Alsa,
+                        MiniAudioBackend.Jack,
+                        MiniAudioBackend.Oss
+                    });
+                }
+
+                if (OperatingSystem.IsWindows())
+                {
+                    return new MiniAudioEngine(new[]
+                    {
+                        MiniAudioBackend.Wasapi,
+                        MiniAudioBackend.DirectSound,
+                        MiniAudioBackend.WinMm
+                    });
+                }
+
+                if (OperatingSystem.IsMacOS())
+                {
+                    return new MiniAudioEngine(new[]
+                    {
+                        MiniAudioBackend.CoreAudio,
+                        MiniAudioBackend.Jack
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Log("Preferred audio backend failed, using automatic selection: " + ex.Message);
+            }
+
+            return new MiniAudioEngine();
+        }
+
+        private static DeviceInfo? SelectDefaultDevice(AudioEngine engine)
+        {
+            foreach (DeviceInfo device in engine.PlaybackDevices)
+            {
+                if (device.IsDefault)
+                    return device;
+            }
+
+            // null = laisse le système choisir le périphérique par défaut.
+            return null;
+        }
+
+        /// <summary>Écrit un petit journal près de l'exécutable (utile en cas de souci de son).</summary>
+        public static void Log(string message)
+        {
+            string line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}";
+
+            try
+            {
+                File.AppendAllText(
+                    Path.Combine(AppContext.BaseDirectory, "audio.log"),
+                    line + Environment.NewLine);
+            }
+            catch
+            {
+                // Si le dossier est protégé, on ignore simplement.
+            }
+
+            Console.WriteLine(line);
         }
 
         // ---------- Génération des sons ----------
@@ -109,7 +216,7 @@ namespace Hangman_Ilhan
             Triangle
         }
 
-        private readonly record struct Note(double Frequency, double Seconds, double Volume = 0.35, Waveform Wave = Waveform.Sine);
+        private readonly record struct Note(double Frequency, double Seconds, double Volume = 0.45, Waveform Wave = Waveform.Sine);
 
         private static float[] BuildSound(GameSound sound)
         {
@@ -117,32 +224,32 @@ namespace Hangman_Ilhan
             {
                 // Deux notes montantes : bonne lettre.
                 GameSound.Correct => BuildMelody(
-                    new Note(880.00, 0.07, 0.30),
-                    new Note(1318.51, 0.09, 0.25)),
+                    new Note(880.00, 0.08),
+                    new Note(1318.51, 0.10, 0.40)),
 
                 // Buzz grave et désagréable : mauvaise lettre.
                 GameSound.Wrong => BuildMelody(
-                    new Note(160.00, 0.12, 0.25, Waveform.Square),
+                    new Note(160.00, 0.12, 0.32, Waveform.Square),
                     new Note(0, 0.02, 0),
-                    new Note(120.00, 0.16, 0.25, Waveform.Square)),
+                    new Note(120.00, 0.16, 0.32, Waveform.Square)),
 
                 // Arpège montant : victoire.
                 GameSound.Win => BuildMelody(
-                    new Note(523.25, 0.11, 0.32),
-                    new Note(659.25, 0.11, 0.32),
-                    new Note(783.99, 0.11, 0.32),
-                    new Note(1046.50, 0.24, 0.32)),
+                    new Note(523.25, 0.12),
+                    new Note(659.25, 0.12),
+                    new Note(783.99, 0.12),
+                    new Note(1046.50, 0.28)),
 
                 // Gamme descendante : défaite / temps écoulé.
                 GameSound.Lose => BuildMelody(
-                    new Note(392.00, 0.16, 0.30, Waveform.Triangle),
-                    new Note(329.63, 0.16, 0.30, Waveform.Triangle),
-                    new Note(261.63, 0.16, 0.30, Waveform.Triangle),
-                    new Note(196.00, 0.32, 0.30, Waveform.Triangle)),
+                    new Note(392.00, 0.16, 0.45, Waveform.Triangle),
+                    new Note(329.63, 0.16, 0.45, Waveform.Triangle),
+                    new Note(261.63, 0.16, 0.45, Waveform.Triangle),
+                    new Note(196.00, 0.32, 0.45, Waveform.Triangle)),
 
                 // Petit "tic" pour les dernières secondes.
                 GameSound.Tick => BuildMelody(
-                    new Note(1000.00, 0.04, 0.20)),
+                    new Note(1000.00, 0.05, 0.30)),
 
                 _ => Array.Empty<float>()
             };
