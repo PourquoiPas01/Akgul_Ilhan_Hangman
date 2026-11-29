@@ -10,7 +10,7 @@ using SoundFlow.Structs;
 
 namespace Hangman_Ilhan
 {
-    /// <summary>Les effets sonores du jeu.</summary>
+    /// <summary>Les événements sonores du jeu.</summary>
     public enum GameSound
     {
         Correct,
@@ -21,20 +21,19 @@ namespace Hangman_Ilhan
     }
 
     /// <summary>
-    /// Version simple du service audio :
+    /// Service audio simple :
     /// - Oof.mp3 pour chaque mauvaise lettre ;
-    /// - song.mp3 (ou sons.mp3) en musique de fond ;
-    /// - petits sons générés pour les autres événements.
+    /// - song.mp3 (ou sons.mp3) en musique de fond.
+    /// Aucun son n'est généré par le code.
     /// </summary>
     public sealed class AudioService : IDisposable
     {
-        private const int SampleRate = 48000;
         private static readonly AudioFormat Format = AudioFormat.DvdHq;
 
-        private readonly MiniAudioEngine _engine;
-        private readonly AudioPlaybackDevice _device;
-        private readonly Dictionary<GameSound, SoundPlayer> _players = new();
+        private MiniAudioEngine _engine = null!;
+        private AudioPlaybackDevice _device = null!;
 
+        private SoundPlayer? _oof;
         private SoundPlayer? _music;
         private bool _enabled = true;
 
@@ -55,39 +54,17 @@ namespace Hangman_Ilhan
 
         public AudioService()
         {
-            _engine = CreateEngine();
-            _engine.UpdateAudioDevicesInfo();
-
-            // null = périphérique par défaut choisi par le système.
-            _device = _engine.InitializePlaybackDevice(null, Format);
-            _device.Start();
-
-            // Sons de secours générés par le code.
-            foreach (GameSound sound in Enum.GetValues<GameSound>())
-            {
-                var player = new SoundPlayer(
-                    _engine,
-                    Format,
-                    new RawDataProvider(CreateTone(sound), SampleRate))
-                {
-                    Volume = 0.9f
-                };
-
-                _device.MasterMixer.AddComponent(player);
-                _players[sound] = player;
-            }
-
-            LoadCustomSounds();
+            InitializeEngineAndDevice();
+            LoadSounds();
         }
 
-        /// <summary>Joue un effet sonore.</summary>
+        /// <summary>Joue Oof.mp3 pour une mauvaise lettre.</summary>
         public void Play(GameSound sound)
         {
-            if (!_enabled) return;
-            if (!_players.TryGetValue(sound, out SoundPlayer? player)) return;
+            if (!_enabled || sound != GameSound.Wrong || _oof == null) return;
 
-            player.Seek(0);
-            player.Play();
+            _oof.Seek(0);
+            _oof.Play();
         }
 
         public void Dispose()
@@ -96,19 +73,18 @@ namespace Hangman_Ilhan
             _music?.Dispose();
             _music = null;
 
-            foreach (SoundPlayer player in _players.Values)
-                player.Dispose();
+            _oof?.Stop();
+            _oof?.Dispose();
+            _oof = null;
 
-            _players.Clear();
-
-            _device.Stop();
+            try { _device.Stop(); } catch { }
             _device.Dispose();
             _engine.Dispose();
         }
 
         // ---------- Fichiers du dossier sons ----------
 
-        private void LoadCustomSounds()
+        private void LoadSounds()
         {
             try
             {
@@ -119,39 +95,31 @@ namespace Hangman_Ilhan
                 string? music = FindFile(folder, "song") ?? FindFile(folder, "sons");
                 if (music != null)
                 {
-                    _music = CreateFilePlayer(music, 0.30f, true);
+                    _music = CreatePlayer(music, 0.30f, true);
                     _device.MasterMixer.AddComponent(_music);
                     _music.Play();
                 }
 
-                // Oof.mp3 remplace le son "mauvaise lettre".
                 string? oof = FindFile(folder, "oof");
                 if (oof != null)
-                    ReplacePlayer(GameSound.Wrong, oof);
+                {
+                    _oof = CreatePlayer(oof, 0.9f, false);
+                    _device.MasterMixer.AddComponent(_oof);
+                }
             }
             catch (Exception ex)
             {
                 _music?.Dispose();
                 _music = null;
-                Log("Cannot load custom sounds: " + ex.Message);
+
+                _oof?.Dispose();
+                _oof = null;
+
+                Log("Cannot load sounds: " + ex.Message);
             }
         }
 
-        private void ReplacePlayer(GameSound sound, string path)
-        {
-            var player = CreateFilePlayer(path, 0.9f, false);
-            _device.MasterMixer.AddComponent(player);
-
-            if (_players.Remove(sound, out SoundPlayer? oldPlayer))
-            {
-                _device.MasterMixer.RemoveComponent(oldPlayer);
-                oldPlayer.Dispose();
-            }
-
-            _players[sound] = player;
-        }
-
-        private SoundPlayer CreateFilePlayer(string path, float volume, bool loop)
+        private SoundPlayer CreatePlayer(string path, float volume, bool loop)
         {
             return new SoundPlayer(_engine, Format, new AssetDataProvider(_engine, path))
             {
@@ -180,19 +148,63 @@ namespace Hangman_Ilhan
 
         // ---------- Moteur audio ----------
 
-        private static MiniAudioEngine CreateEngine()
+        /// <summary>
+        /// Essaie chaque backend l'un après l'autre. Un backend qui échoue
+        /// (PulseAudio non lancé, pas de carte ALSA...) est libéré proprement
+        /// avant de passer au suivant. Si aucun ne marche, une exception claire
+        /// est levée et le jeu continue sans son.
+        /// </summary>
+        private void InitializeEngineAndDevice()
         {
-            // Sous Linux, PulseAudio/PipeWire passe par le mixeur du bureau.
-            if (OperatingSystem.IsLinux())
+            var errors = new List<string>();
+
+            foreach (MiniAudioBackend[] backends in BackendCandidates())
             {
-                return new MiniAudioEngine(new[]
+                string label = string.Join("+", backends);
+                MiniAudioEngine? engine = null;
+
+                try
                 {
-                    MiniAudioBackend.PulseAudio,
-                    MiniAudioBackend.Alsa
-                });
+                    engine = backends.Length == 0
+                        ? new MiniAudioEngine()
+                        : new MiniAudioEngine(backends);
+
+                    engine.UpdateAudioDevicesInfo();
+
+                    // null = périphérique par défaut choisi par le système.
+                    AudioPlaybackDevice device = engine.InitializePlaybackDevice(null, Format);
+                    device.Start();
+
+                    _engine = engine;
+                    _device = device;
+                    Log("Audio backend: " + (label.Length == 0 ? "auto" : label));
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    errors.Add($"{(label.Length == 0 ? "auto" : label)}: {ex.Message}");
+
+                    try { engine?.Dispose(); }
+                    catch { /* moteur à moitié initialisé : on ignore */ }
+                }
             }
 
-            return new MiniAudioEngine();
+            throw new InvalidOperationException(
+                "Aucun périphérique audio utilisable (" + string.Join(" | ", errors) + "). " +
+                "Vérifiez que PipeWire/PulseAudio tourne : " +
+                "systemctl --user enable --now pipewire pipewire-pulse wireplumber");
+        }
+
+        private static IEnumerable<MiniAudioBackend[]> BackendCandidates()
+        {
+            if (OperatingSystem.IsLinux())
+            {
+                yield return new[] { MiniAudioBackend.PulseAudio };
+                yield return new[] { MiniAudioBackend.Alsa };
+            }
+
+            // Dernier recours : sélection automatique de miniaudio.
+            yield return Array.Empty<MiniAudioBackend>();
         }
 
         public static void Log(string message)
@@ -211,44 +223,6 @@ namespace Hangman_Ilhan
             }
 
             Console.WriteLine(line);
-        }
-
-        // ---------- Petits sons générés ----------
-
-        private static float[] CreateTone(GameSound sound)
-        {
-            double frequency = sound switch
-            {
-                GameSound.Correct => 880,
-                GameSound.Wrong => 160,
-                GameSound.Win => 1046,
-                GameSound.Lose => 196,
-                _ => 1000
-            };
-
-            double seconds = sound switch
-            {
-                GameSound.Correct => 0.15,
-                GameSound.Wrong => 0.25,
-                GameSound.Win => 0.40,
-                GameSound.Lose => 0.50,
-                _ => 0.05
-            };
-
-            int count = (int)(seconds * SampleRate);
-            var buffer = new float[count * 2];
-
-            for (int i = 0; i < count; i++)
-            {
-                // Petit fondu pour éviter les clics au début et à la fin.
-                double fade = Math.Min(1, Math.Min(i, count - i) / (0.01 * SampleRate));
-                float value = (float)(Math.Sin(2 * Math.PI * frequency * i / SampleRate) * 0.4 * fade);
-
-                buffer[i * 2] = value;
-                buffer[i * 2 + 1] = value;
-            }
-
-            return buffer;
         }
     }
 }

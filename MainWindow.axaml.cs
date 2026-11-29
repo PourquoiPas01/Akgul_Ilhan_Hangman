@@ -324,7 +324,7 @@ namespace Hangman_Ilhan
         }
 
         /// <summary>Prépare le moteur audio ; s'il échoue, le jeu reste jouable sans son.</summary>
-        private void InitializeAudio()        {
+        private void InitializeAudio() {
             try
             {
                 _audio = new AudioService();

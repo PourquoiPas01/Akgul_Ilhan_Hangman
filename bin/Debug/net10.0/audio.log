@@ -256,3 +256,65 @@
    at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
    at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 62
    at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:30:57] Audio unavailable: System.InvalidOperationException: Unable to init device Default Device. Result: FailedToOpenBackendDevice
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 60
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:30:57] Audio unavailable: System.InvalidOperationException: Unable to init device Default Device. Result: FailedToOpenBackendDevice
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 60
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:30:58] Audio unavailable: System.InvalidOperationException: Unable to init device Default Device. Result: FailedToOpenBackendDevice
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioDevice..ctor(AudioDevice owner, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config, OnProcessCallback onProcess)
+   at SoundFlow.Backends.MiniAudio.Devices.MiniAudioPlaybackDevice..ctor(AudioEngine engine, IntPtr context, Nullable`1 info, AudioFormat format, DeviceConfig config)
+   at SoundFlow.Backends.MiniAudio.MiniAudioEngine.InitializePlaybackDevice(Nullable`1 deviceInfo, AudioFormat format, DeviceConfig config)
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 60
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:39:37] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:39:37] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:42:11] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:42:12] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:42:12] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:42:49] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:42:49] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:52:55] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:52:55] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 18:52:56] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330
+[2026-11-29 19:06:54] Audio unavailable: System.InvalidOperationException: Aucun périphérique audio utilisable (PulseAudio: Unable to init device Default Device. Result: FailedToOpenBackendDevice | Alsa: Unable to init MiniAudio context. Result: NoBackend | auto: Unable to init device Default Device. Result: FailedToOpenBackendDevice). Vérifiez que PipeWire/PulseAudio tourne : systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   at Hangman_Ilhan.AudioService.InitializeEngineAndDevice() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 192
+   at Hangman_Ilhan.AudioService..ctor() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/AudioService.cs:line 57
+   at Hangman_Ilhan.MainWindow.InitializeAudio() in /home/subuwu/RiderProjects/Akgul_Ilhan_Hangman/MainWindow.axaml.cs:line 330

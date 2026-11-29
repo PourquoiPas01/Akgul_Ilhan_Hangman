@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hangman_Ilhan")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+39a36afe80660335c75788cf46481963e6a80644")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a904a403c599971b8d2e13ea922e197e629970ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hangman_Ilhan")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hangman_Ilhan")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
