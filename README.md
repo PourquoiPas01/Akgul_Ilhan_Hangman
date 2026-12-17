@@ -77,7 +77,7 @@ sudo apt install -y vsftpd
 sudo systemctl enable --now vsftpd
 ```
 
-### 8. Application web (WordPress)
+### 8. Application web (WordPress Optionel)
 ```bash
 sudo mysql -e "CREATE DATABASE wordpress; GRANT ALL PRIVILEGES ON wordpress.* TO 'ton_nom'@'localhost'; FLUSH PRIVILEGES;"
 cd /tmp
