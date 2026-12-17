@@ -113,3 +113,23 @@ sudo cp -r site-tp/* /var/www/html/monsite/
 sudo chown -R www-data:www-data /var/www/html/monsite
 sudo mysql -e "CREATE DATABASE IF NOT EXISTS monsite CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON monsite.* TO 'ton_nom'@'localhost'; FLUSH PRIVILEGES;"
 sudo nano /var/www/html/monsite/config.php
+
+
+
+sudo a2enmod rewrite
+sudo tee /etc/apache2/sites-available/000-default.conf > /dev/null <<'EOF'
+<VirtualHost *:80>
+    DocumentRoot /var/www/html
+
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</VirtualHost>
+EOF
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+
+
+sudo sed -i 's|DocumentRoot /var/www/html[[:space:]]*$|DocumentRoot /var/www/html/monsite|' /etc/apache2/sites-available/default-ssl.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
